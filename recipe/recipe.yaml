@@ -1,0 +1,69 @@
+schema_version: 1
+
+context:
+  name: python-bidi
+  version: "0.6.12"
+  sha256: bef41af9bfd16fc6cfc31d8b72a87023b52b5ebd468d9ff2f331a6843b2dad82
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/${{ name[0] }}/${{ name }}/${{ name | replace('-', '_') }}-${{ version }}.tar.gz
+  sha256: ${{ sha256 }}
+
+build:
+  number: 3
+  script:
+    - cargo-bundle-licenses --format yaml --output THIRDPARTY.yml
+    - ${{ PYTHON }} -m pip install . --no-deps -vv
+  python:
+    entry_points:
+      - pybidi = bidi:main
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then: python
+    - if: build_platform != target_platform
+      then: cross-python_${{ target_platform }}
+    - if: build_platform != target_platform
+      then: maturin >=1,<2
+    - ${{ stdlib('c') }}
+    - ${{ compiler('c') }}
+    - ${{ compiler('rust') }}
+    - cargo-bundle-licenses
+  host:
+    - python
+    - pip
+    - maturin >=1,<2
+  run:
+    - python
+
+tests:
+  - python:
+      imports:
+        - bidi
+      pip_check: true
+  - requirements:
+      run:
+        - pip
+    script:
+      - pybidi --help
+
+about:
+  license: LGPL-3.0-only
+  license_file:
+    - COPYING.LESSER
+    - THIRDPARTY.yml
+  summary: Pure python implementation of the BiDi layout algorithm
+  description: Bi-directional (BiDi) layout implementation in pure python
+  homepage: https://github.com/MeirKriheli/python-bidi
+  repository: https://github.com/MeirKriheli/python-bidi
+  documentation: http://python-bidi.readthedocs.io/en/latest/
+
+extra:
+  recipe-maintainers:
+    - thewchan
+    - kastman
