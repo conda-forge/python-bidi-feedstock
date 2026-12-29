@@ -2,8 +2,8 @@ schema_version: 1
 
 context:
   name: python-bidi
-  version: "0.6.12"
-  sha256: bef41af9bfd16fc6cfc31d8b72a87023b52b5ebd468d9ff2f331a6843b2dad82
+  version: "0.7.0"
+  sha256: 7e7cf400770af0c26910fad49cc490833de5f7f21da81061e9e6faf3e2702ef7
 
 package:
   name: ${{ name|lower }}
@@ -14,7 +14,7 @@ source:
   sha256: ${{ sha256 }}
 
 build:
-  number: 3
+  number: 0
   script:
     - cargo-bundle-licenses --format yaml --output THIRDPARTY.yml
     - ${{ PYTHON }} -m pip install . --no-deps -vv
